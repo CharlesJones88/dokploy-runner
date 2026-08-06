@@ -26,20 +26,6 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Install mintoolkit
-        run: |
-          URL="https://github.com/mintoolkit/mint/releases/download/1.41.8/dist_linux.tar.gz"
-
-          if [[ $(uname -m) == arm64 || $(uname -m) == aarch64 ]]; then
-            URL="https://github.com/mintoolkit/mint/releases/download/1.41.8/dist_linux_arm64.tar.gz"
-          fi
-
-          curl -L -o ds.tar.gz $URL
-          tar -xvf ds.tar.gz
-          mv dist_linux/mint ${{ runner.temp }}
-          mv dist_linux/mint-sensor ${{ runner.temp }}
-          echo "SLIM_PATH=${{ runner.temp }}" >> $GITHUB_ENV
-
       - name: Login to GHCR
         uses: docker/login-action@v3
         with:

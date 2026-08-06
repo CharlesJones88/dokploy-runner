@@ -35,7 +35,7 @@ ENV PATH="/home/docker/.local/share/fnm:$PATH"
 RUN ARCH="" \
   && case "$(uname -m)" in \
     x86_64) ARCH="x64" ;; \
-    aarch64) ARCH="arm64" ;; \
+    aarch64|arm64) ARCH="arm64" ;; \
     *) echo "Unsupport OS Architecture" ; exit 1 ;; \
   esac \
   && mkdir actions-runner && cd actions-runner \
