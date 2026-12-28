@@ -6,9 +6,12 @@ on:
       - main
   workflow_dispatch:
 
+env:
+  DOCKER_API_VERSION: '1.44'
+
 jobs:
   deploy:
-    runs-on: ubuntu-latest
+    runs-on: dokploy-x64
     permissions:
       packages: write
       contents: read
